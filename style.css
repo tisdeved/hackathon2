@@ -1,0 +1,308 @@
+
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #fceabb, #f8b5a8); /* Warm peach gradient */
+    min-height: 100vh;
+    color: #4a4a4a; 
+}
+
+header {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 30px;
+    color: #e57373; /* Muted coral red */
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Dashboard and Card Styles (Soft Glassmorphism) */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 30px;
+    height: calc(100vh - 120px);
+    padding: 0 20px;
+}
+
+.left-panel, .right-panel, .center-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex-grow: 1;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.5); /* Semi-transparent white */
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 32px 0 rgba(144, 91, 107, 0.17);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.3s ease-in-out;
+    height: auto;
+    overflow-y: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    color: #e57373;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(229, 115, 115, 0.2);
+    padding-bottom: 10px;
+}
+
+/* Buttons, Inputs, and Forms */
+button {
+    background-color: #ff9189; /* Warm salmon */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #e57373; /* Muted coral red */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+}
+
+input[type="text"], textarea, input[type="number"], #soundSelector {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #e0c2c0; /* Light border color */
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.9);
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #e57373;
+    box-shadow: 0 0 5px rgba(229, 115, 115, 0.5);
+}
+
+/* To-Do List */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: rgba(255, 230, 230, 0.7); /* Lighter background for list items */
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li:hover {
+    background: rgba(255, 230, 230, 0.9);
+}
+
+li span {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.delete-btn {
+    background-color: transparent;
+    color: #e57373;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5em;
+    padding: 0 10px;
+    transition: transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    color: #ff9189;
+    transform: scale(1.1);
+}
+
+/* Timer / Stopwatch */
+.timer-card {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(144, 91, 107, 0.17);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-nav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.timer-nav .nav-btn {
+    flex-grow: 1;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.4);
+    color: #e57373;
+    padding: 10px 0;
+}
+
+.timer-nav .nav-btn.active {
+    background-color: #e57373;
+    color: white;
+    box-shadow: 0 4px 10px rgba(229, 115, 115, 0.3);
+}
+
+.timer-content {
+    display: none;
+    width: 100%;
+    text-align: center;
+}
+
+.timer-content.active {
+    display: block;
+}
+
+.time-display {
+    font-size: 4em;
+    font-weight: 300;
+    color: #e57373;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.set-timer input {
+    width: 60px;
+    text-align: center;
+}
+
+#lapList {
+    width: 100%;
+    margin-top: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#lapList li {
+    background: transparent;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Calculator */
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-buttons button {
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* Quote and Sound Player */
+#quote {
+    font-style: italic;
+    line-height: 1.8;
+    color: #6a6a6a;
+    font-size: 1.1em;
+    min-height: 100px;
+}
+
+.date-time-display {
+    text-align: center;
+    font-size: 1.1em;
+    color: #8c8c8c;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.sound-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Responsive Overhaul (Mobile-First) */
+@media (max-width: 1200px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 0 10px;
+        gap: 20px;
+    }
+
+    .left-panel, .right-panel, .center-panel {
+        gap: 20px;
+    }
+
+    .card {
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    header {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .card {
+        padding: 15px;
+    }
+    .calc-buttons button {
+        font-size: 1em;
+    }
+    .time-display {
+        font-size: 3em;
+    }
+    header {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .time-display {
+        font-size: 2em;
+    }
+    button {
+        padding: 10px 15px;
+    }
+    input[type="text"], textarea, input[type="number"], #soundSelector {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+}

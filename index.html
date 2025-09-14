@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>🌸 TASKIE </header>
+    <audio id="hoverSound" src="E:\Web Developement\node hackathons\hackathon2\assets\sounds\bubble-pop-283674.mp3"></audio>
+    <div class="dashboard">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <!-- To-Do List -->
+            <div class="card">
+                <h2>To-Do List</h2>
+                <input type="text" id="taskInput" placeholder="Enter a new task">
+                <button onclick="addTask()">Add</button>
+                <ul id="taskList"></ul>
+            </div>
+
+            <!-- Notes -->
+            <div class="card">
+                <h2>Notes</h2>
+                <textarea id="notesInput" placeholder="Write your notes here..."></textarea>
+                <button onclick="saveNotes()">Save</button>
+                <div id="savedNotes"></div>
+            </div>
+        </div>
+
+        <!-- Center Panel -->
+       <div class="center-panel">
+    <div class="card timer-card">
+    <div class="timer-nav">
+        <button class="nav-btn active" onclick="showTimerMode('timer')">Timer</button>
+        <button class="nav-btn" onclick="showTimerMode('stopwatch')">Stopwatch</button>
+    </div>
+
+    <div id="timerSection" class="timer-content active">
+      <div id="dateTimeDisplay" class="date-time-display"></div>  
+      <div class="pomodoro-nav">
+            <button class="pomodoro-btn active" data-time="25:00">Work</button>
+            <button class="pomodoro-btn" data-time="05:00">Short Break</button>
+            <button class="pomodoro-btn" data-time="15:00">Long Break</button>
+        </div>
+        
+        <div id="timeDisplay" class="time-display">25:00</div>
+        <div class="timer-buttons">
+            <button onclick="startPomodoro()">Start</button>
+            <button onclick="resetPomodoro()">Reset</button>
+        </div>
+        <div class="set-timer">
+            <input type="number" id="hoursInput" placeholder="Hr" min="0">
+            <input type="number" id="minutesInput" placeholder="Min" min="0">
+            <input type="number" id="secondsInput" placeholder="Sec" min="0" max="59">
+            <button onclick="setTimer()">Set</button>
+        </div>
+    </div>
+
+    <div id="stopwatchSection" class="timer-content">
+        <div id="stopwatchDisplay" class="time-display">00:00:00</div>
+        <div class="timer-buttons">
+            <button onclick="startStopwatch()">Start</button>
+            <button onclick="pauseStopwatch()">Pause</button>
+            <button onclick="resetStopwatch()">Reset</button>
+            <button onclick="addLap()">Lap</button>
+        </div>
+        <ul id="lapList"></ul>
+    </div>
+</div>
+
+    <div class="card">
+        <h2>Motivational Quote</h2>
+        <p id="quote">Click below to get a random quote!</p>
+        <button onclick="getQuote()">Get Quote</button>
+    </div>
+</div>
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="card">
+    <h2>Background Sounds</h2>
+    <div class="sound-controls">
+        <audio id="backgroundAudio" loop></audio>
+        <select id="soundSelector">
+            <option value="">Select a sound...</option>
+            <option value="assets\sounds\Rain(chosic.com).mp3"> ⛈Rain</option>
+            <option value="assets\sounds\burghrecords__birds-singing-forest-scotland(chosic.com).mp3">🏞 Forest</option>
+            <option value="assets\sounds\Fire-in-fireplace(chosic.com).mp3">🔥Fire</option>
+            <option value="assets/sounds/nervousneal__morning-surf-at-boracay-philippines(chosic.com).mp3"> 🏖Beach</option>
+            <option value="assets\sounds\Wind(chosic.com).mp3">💨Wind</option>
+        </select>
+        <div class="audio-buttons">
+            <button onclick="playAudio()">Play</button>
+            <button onclick="pauseAudio()">Pause</button>
+        </div>
+    </div>
+</div> 
+
+            
+        
+
+            <!-- Calculator -->
+            <div class="card">
+                <h2>Calculator</h2>
+                <input type="text" id="calcDisplay" readonly>
+                <div class="calc-buttons">
+                    <button onclick="press('7')">7</button>
+                    <button onclick="press('8')">8</button>
+                    <button onclick="press('9')">9</button>
+                    <button onclick="press('/')">÷</button>
+                    <button onclick="press('4')">4</button>
+                    <button onclick="press('5')">5</button>
+                    <button onclick="press('6')">6</button>
+                    <button onclick="press('*')">×</button>
+                    <button onclick="press('1')">1</button>
+                    <button onclick="press('2')">2</button>
+                    <button onclick="press('3')">3</button>
+                    <button onclick="press('-')">-</button>
+                    <button onclick="press('0')">0</button>
+                    <button onclick="press('.')">.</button>
+                    <button onclick="calculate()">=</button>
+                    <button onclick="press('+')">+</button>
+                    <button onclick="clearCalc()">C</button>
+                </div>
+            </div>
+        </div>
+    </div>
+           <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
